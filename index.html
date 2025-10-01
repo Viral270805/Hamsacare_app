@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HamsaCare Digital Wellness</title>
+    
+    <!-- 1. Tailwind CDN (Necessary for the classes in HealConnect.jsx) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. Tailwind Configuration (FORCING JIT/Processing) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    // Custom font for aesthetic consistency
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    // Custom colors to ensure gradient and card colors are defined
+                    colors: {
+                        'indigo': {
+                            50: '#eef2ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3',
+                        },
+                        'purple': {
+                            50: '#f5f3ff', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6',
+                        },
+                        'teal': {
+                            50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e',
+                        },
+                        'rose': {
+                            500: '#f43f5e', 600: '#e11d48', 700: '#be123c',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- 3. Global Styles (for scrollbar and animation) -->
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+        }
+        #root {
+            min-height: 100vh;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+
+        @keyframes fade-in-down {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-down {
+            animation: fade-in-down 0.2s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
